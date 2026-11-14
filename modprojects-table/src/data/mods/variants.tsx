@@ -63,6 +63,9 @@ const variants: Mod[] = [
       {
         api: "26.2",
         combines: ["bottom", "26.1"]
+      },
+      {
+        api: "26.3"
       }
     ],
   },
