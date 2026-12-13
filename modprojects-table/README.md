@@ -1,3 +1,7 @@
+## Mod version columns
+
+`src/data/mods.ts` defines the shared version columns and their default API/range values. A mod's `versions` map lists only columns it supports; omitting a column leaves that cell blank. Use `true` when the column defaults apply, an object for deviations to its first API, or `apis` to provide one or two API slots for that column. In an `apis` override, omitted slots remain blank without collapsing a split default cell. A slot with `discontinued` and no `api` defaults to an empty API and displays its notice centered within that slot. Set `rangeMin: null` to explicitly clear a default range.
+
 ## Usage
 
 ```bash
