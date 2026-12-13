@@ -107,7 +107,7 @@ const Home: Component = () => {
           </a>
         </div>
       </div>
-      <NavBar /><div /* Hidden div to load tailwind classes*/ class="hidden grid-cols-5 w-[488px] max-w-[1170px] max-w-[1200px] grid-cols-6 w-[586px] max-w-[1280px] max-w-[1320px] grid-cols-7 w-[684px] max-w-[1390px] max-w-[1440px] grid-cols-8 w-[782px] max-w-[1500px] max-w-[1560px] shadow-[2px_0_var(--color-base-500)] shadow-[2px_0_var(--color-base-475)]"></div>
+      <NavBar /><div /* Hidden div to load tailwind classes*/ class="hidden grid-cols-5 w-[488px] max-w-[1170px] max-w-[1200px] grid-cols-6 w-[586px] max-w-[1280px] max-w-[1320px] grid-cols-7 w-[684px] max-w-[1390px] max-w-[1440px] grid-cols-8 w-[782px] max-w-[1500px] max-w-[1560px] bg-base-500 bg-base-475 bg-base-450 bg-base-425 hover:bg-base-500 hover:bg-base-475 hover:bg-base-450 hover:bg-base-425 not-hover:bg-base-500 not-hover:bg-base-475 not-hover:bg-base-450 not-hover:bg-base-425 shadow-[2px_0_var(--color-base-500)] shadow-[2px_0_var(--color-base-475)]"></div>
       <div class="w-full overflow-x-auto min-h-svh py-[48px]">
         <div class={`flex flex-col min-w-max max-w-[${tableMaxWidth}px] mx-auto modprojects-table-${tableMaxWidth}`}>
           <For each={categories}>
