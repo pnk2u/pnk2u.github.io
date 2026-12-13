@@ -8,33 +8,12 @@ const mstv: Mod[] = [
 		name: "More Stick Variants",
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Stick-Variants/pres/logo/logo.png",
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				rangeMax: "1.21.1",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.10",
-				combines: ["top", "1.21.11"],
-				multiApi: true
-			},
-			{
-				api: "1.21.11",
-				combines: ["bottom", "1.21.10"]
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": { rangeMax: "1.21.1" },
+			"1.21.4": { apis: [{ api: "1.21.10", multiApi: true }, { api: "1.21.11" }] },
+			"26.1": true
+		}
 	},
 	{
 		id: "more-armor-stand-variants",
@@ -43,32 +22,12 @@ const mstv: Mod[] = [
 		requirements: [dependencies.more_stick_variants],
 		recommended: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				rangeMax: "1.21.1",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.8",
-				combines: ["top", "1.21.11"],
-				multiApi: true
-			},
-			{
-				rangeMin: "1.21.9",
-				api: "1.21.11",
-				combines: ["bottom", "1.21.8"]
-			},
-			{
-				rangeMin: "26.1",
-				rangeMax: "26.2",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": { rangeMax: "1.21.1" },
+			"1.21.4": { apis: [{ api: "1.21.8", multiApi: true }, { rangeMin: "1.21.9", api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-frame-variants",
@@ -76,34 +35,12 @@ const mstv: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Frame-Variants/pres/logo/logo.png",
 		requirements: [dependencies.more_stick_variants],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				rangeMax: "1.21.1",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.10",
-				combines: ["top", "1.21.11"],
-				multiApi: true
-			},
-			{
-				api: "1.21.11",
-				combines: ["bottom", "1.21.10"]
-			},
-			{
-				api: "26.1",
-				combines: ["top", "26.2"]
-			},
-			{
-				api: "26.2",
-				combines: ["bottom", "26.1"]
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": { rangeMax: "1.21.1" },
+			"1.21.4": { apis: [{ api: "1.21.10", multiApi: true }, { api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2", multiApi: true }] }
+		}
 	},
 	{
 		id: "nemos-more-ladder-variants",
@@ -113,23 +50,12 @@ const mstv: Mod[] = [
 		requirements: [dependencies.more_stick_variants],
 		recommended: [dependencies.quad],
 		authors: [authors.nemonotfound, authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-rail-variants",
@@ -138,23 +64,12 @@ const mstv: Mod[] = [
 		requirements: [dependencies.more_stick_variants],
 		recommended: [dependencies.quad, dependencies.more_torch_variants],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-fishing-rod-variants",
@@ -162,23 +77,12 @@ const mstv: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Fishing-Rod-Variants/pres/logo/logo.png",
 		requirements: [dependencies.more_stick_variants],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-tool-variants",
@@ -187,28 +91,12 @@ const mstv: Mod[] = [
 		requirements: [dependencies.more_stick_variants],
 		recommended: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				api: "1.21.4",
-				combines: ["top", "1.21.11"]
-			},
-			{
-				rangeMin: "1.21.5",
-				api: "1.21.11",
-				combines: ["bottom", "1.21.11"]
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.4", rangeMin: null }, { rangeMin: "1.21.5", api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-torch-variants",
@@ -217,23 +105,12 @@ const mstv: Mod[] = [
 		requirements: [dependencies.more_stick_variants],
 		recommended: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-weapon-variants",
@@ -242,30 +119,12 @@ const mstv: Mod[] = [
 		requirements: [dependencies.more_stick_variants],
 		recommended: [dependencies.quad, dependencies.more_tool_variants],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				rangeMax: "1.21.1",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.10",
-				combines: ["top", "1.21.11"],
-				multiApi: true
-			},
-			{
-				api: "1.21.11",
-				combines: ["bottom", "1.21.10"]
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": { rangeMax: "1.21.1" },
+			"1.21.4": { apis: [{ api: "1.21.10", multiApi: true }, { api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	}
 ];
 

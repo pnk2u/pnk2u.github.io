@@ -1,20 +1,15 @@
-import addons from "../data/mods/addons";
-import library from "../data/mods/library";
-import variants from "../data/mods/variants";
-import mstv from "../data/mods/mstv";
-import misc from "../data/mods/misc";
+import categories, { getModVersionColumn, versionColumns } from "../data/mods";
 
 const getVersionsToBeFetched = (): { mod_id: string; versions: string[] }[] => {
-  const mods = [...addons, ...library, ...variants, ...mstv, ...misc];
-  const fetchData = [];
+  const mods = categories.flatMap((category) => category.mods);
+  const fetchData: { mod_id: string; versions: string[] }[] = [];
   for (const mod of mods) {
-    let versionsToFetch: string[] = [];
-    for (const version of mod.versions) {
-      if (version.api) {
-        versionsToFetch.push(version.api);
-      }
-    }
-    fetchData.push({ mod_id: mod.id, versions: versionsToFetch });
+    const versionsToFetch = versionColumns.flatMap((column) =>
+      (getModVersionColumn(mod, column) ?? [])
+        .map((version) => version?.api)
+        .filter((api): api is string => Boolean(api) && api !== "0")
+    );
+    fetchData.push({ mod_id: mod.id, versions: [...new Set(versionsToFetch)] });
   }
   return fetchData;
 };
@@ -30,6 +25,7 @@ export async function fetchVersionsAndWriteToTable() {
 
   const promises = fetch_data.map(async (mod_data) => {
     const mod_id = mod_data.mod_id;
+    if (mod_data.versions.length === 0) return;
     let fetched_mod_data: {
       mc_version: string;
       mod_version: string;

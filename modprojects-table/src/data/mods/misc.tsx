@@ -8,24 +8,12 @@ const misc: Mod[] = [
 		name: "Bake Your Bread",
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/Bake-Your-Bread/pres/logo/logo_c.png",
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				rangeMax: "26.2",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "hungrycows",
@@ -38,26 +26,11 @@ const misc: Mod[] = [
 			dependencies.jade
 		],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.8",
-				combines: ["top", "1.21.11"],
-				multiApi: true
-			},
-			{
-				rangeMin: "1.21.9",
-				api: "1.21.11",
-				combines: ["bottom", "1.21.8"]
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.8", multiApi: true }, { rangeMin: "1.21.9", api: "1.21.11" }] }
+		}
 	}
 ];
 

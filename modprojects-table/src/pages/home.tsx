@@ -2,7 +2,7 @@ import { Component, createSignal, For, onMount, Show } from "solid-js";
 import { TbCircleFilled, TbMail } from "solid-icons/tb";
 import { VsGithub } from 'solid-icons/vs'
 import { SiGithub, SiDiscord } from "solid-icons/si";
-import categories, {getVersionColumnCount, Version} from "../data/mods";
+import categories, { getModVersionColumn, Version, versionColumns } from "../data/mods";
 import { getColorAtTopLeft } from "../util/color.ts";
 import { fetchVersionsAndWriteToTable } from "../util/versions.ts";
 import NavBar from "../components/nav_bar.tsx";
@@ -45,9 +45,7 @@ export const getModVersionSearchLink = (modId: string, version: Version): string
   return `https://modrinth.com/mod/${modId}/versions?${versions.map((version) => `g=${version}`).join("&")}`;
 };
 
-const versionColumnCount = Math.max(
-  ...categories.flatMap((category) => category.mods.map(getVersionColumnCount)),
-);
+const versionColumnCount = versionColumns.length;
 
 const getTableMaxWidth = (isOuter: boolean): number => {
     const baseWidth = isOuter ? 600 : 620;
@@ -122,19 +120,11 @@ const Home: Component = () => {
                   <For each={category.mods}>
                     {(mod, index) => {
                       const isEvenRow = index() % 2 === 0;
-                      const skippedApis = new Set<string>();
-                      const discontinued = mod.versions[mod.versions.length - 1]?.discontinued ?? "";
-                      const discontinuedElement = discontinued ? (
-                        <span class="discontinued-text">
-                          Discontinued
-                          <div class="discontinued-tooltip">{discontinued}</div>
-                        </span>
-                      ) : null;
-                      const [currentCol, setCurrentCol] = createSignal<number>(0);
-                      const leftoverColumns = () =>
-                        versionColumnCount -
-                        (currentCol() +
-                          mod.versions.filter((version) => version?.combines?.[0] !== "bottom").length);
+                      const modVersions = versionColumns.map((column) => getModVersionColumn(mod, column));
+                      const lastSupportedColumn = modVersions.reduce(
+                        (last, versions, columnIndex) => (versions ? columnIndex : last),
+                        -1
+                      );
                       const elementModId = mod.name
                         .toLowerCase()
                         .replace(/[^A-Za-z ]/g, "")
@@ -232,82 +222,98 @@ const Home: Component = () => {
                               </For>
                             </div>
                             <div class={"grid grid-cols-" + `${versionColumnCount}` + " w-[" + `${98 * versionColumnCount - 2}` + "px] gap-[2px]"}>
-                              <For each={mod.versions}>
-                                {(version, i) => {
-                                  if (!version || (!version.api && version.unsupported)) return null;
-                                  if (version.combines && version.combines[0] === "bottom") {
-                                    if (version.api) skippedApis.add(version.api);
-                                    return;
+                              <For each={versionColumns}>
+                                {(column, columnIndex) => {
+                                  const versions = modVersions[columnIndex()];
+                                  if (!versions) {
+                                    if (columnIndex() <= lastSupportedColumn) {
+                                      return (
+                                        <div
+                                          class={`version empty_cell ${isEvenRow ? "bg-base-500" : "bg-base-475"}`}
+                                          style={`grid-column: ${columnIndex() + 1} / span 1;`}
+                                        />
+                                      );
+                                    }
+                                    if (columnIndex() !== lastSupportedColumn + 1) return null;
+                                    const trailingColumns = versionColumnCount - columnIndex();
+                                    return (
+                                      <div
+                                        class={`version flex empty_cell ${isEvenRow ? "bg-base-500" : "bg-base-475"}`}
+                                        style={`grid-column: ${columnIndex() + 1} / span ${trailingColumns};`}
+                                      />
+                                    );
                                   }
-                                  const skippedBefore = mod.versions.slice(0, i()).filter((v) => v && v.api && skippedApis.has(v.api)).length;
-                                  const offset = currentCol() + i() + 1 - skippedBefore;
-                                  const empty = version.rangeMin == null && version.api == null;
-                                  setCurrentCol((prev) => (version.span ? prev + (version.span - 1) : prev));
+
+                                  const combined = column.apis.length > 1 || versions.length > 1;
+                                  const populatedVersions = versions.filter((version): version is Version => version !== undefined);
+                                  const empty = populatedVersions.every((version) => version.rangeMin == null && version.api == null);
                                   return (
                                     <div
-                                      class={`version ${version.combines && version.combines[0] === "top" ? "grid grid-rows-2 combined_cell" : "flex single_cell"}
-                                             justify-center items-center text-[20px] ${empty ? "empty_cell" : version.unsupported ? "unsupported" : "supported"}
-                                             ${empty ?  isEvenRow ? "bg-base-500" : "bg-base-475" : 
-                                                        isEvenRow && !version.unsupported ? "bg-base-500 hover:bg-base-450" :
-                                                        isEvenRow && version.unsupported ? "bg-base-500 hover:bg-base-475" :
-                                                        !isEvenRow && !version.unsupported ? "bg-base-475 hover:bg-base-425" : "bg-base-475 hover:bg-base-450"}`}
-                                      style={version.span ? `grid-column: ${offset} / ${offset + version.span};` : undefined}>
-                                      <For
-                                        each={[
-                                          version,
-                                          ...(version.combines && version.combines[0] === "top" && version.combines[1]
-                                            ? [mod.versions.find((v) => v && v.api === version.combines?.[1])].filter(Boolean)
-                                            : []),
-                                        ]}>
-                                        {(version) => {
-                                          if (!version) return null;
+                                      class={`version ${combined ? "grid grid-rows-2 combined_cell" : "flex single_cell"}
+                                             justify-center items-center text-[20px] ${empty ? "empty_cell" : populatedVersions.some((version) => version.unsupported) ? "unsupported" : "supported"}
+                                             ${empty ? isEvenRow ? "bg-base-500" : "bg-base-475" :
+                                                        isEvenRow && !populatedVersions.some((version) => version.unsupported) ? "bg-base-500 hover:bg-base-450" :
+                                                        isEvenRow ? "bg-base-500 hover:bg-base-475" :
+                                                        !populatedVersions.some((version) => version.unsupported) ? "bg-base-475 hover:bg-base-425" : "bg-base-475 hover:bg-base-450"}`}
+                                      style={`grid-column: ${columnIndex() + 1} / span 1;`}
+                                    >
+                                      <For each={versions}>
+                                        {(version, apiIndex) => {
+                                          if (!version) {
+                                            return combined ? (
+                                              <div class={`combined_${apiIndex() === 0 ? "top" : "bottom"}`} aria-hidden="true" />
+                                            ) : null;
+                                          }
+                                          if (version.discontinued && !version.api) {
+                                            return (
+                                              <div class={`group relative version-discontinued-slot ${combined ? `combined_${apiIndex() === 0 ? "top" : "bottom"}` : "single_cell"}`}>
+                                                <div class="discontinued version-discontinued">
+                                                  <span class="discontinued-text">
+                                                    Discontinued
+                                                    <div class="discontinued-tooltip">{version.discontinued}</div>
+                                                  </span>
+                                                </div>
+                                              </div>
+                                            );
+                                          }
+                                          if (!version.api && version.unsupported) return null;
                                           const [versionName, versionSuffix] = resolveVersionDisplay(version);
                                           const modVersionSearchLink = getModVersionSearchLink(mod.id, version);
+                                          const versionId = version.api ?? `${column.id}_${apiIndex()}`;
                                           return (
                                             <div
-                                              id={mod.id + "_" + (version.api ?? "unknown" + Math.random())}
-                                              class={`group relative ${Array.isArray(version.combines) ? "combined_" + version.combines[0] + " " : ""} ${version.multiApi ? "multi-api" : ""}
+                                              id={`${mod.id}_${versionId}`}
+                                              class={`group relative ${combined ? `combined_${apiIndex() === 0 ? "top" : "bottom"}` : ""} ${version.multiApi ? "multi-api" : ""}
                                               ${version.unsupported ? "text-fore-200/50 line-through decoration-fore-200/10 decoration-2 hover:text-acct-300/50 hover:decoration-acct-500/5 unsupported" :
                                                                       "text-fore-200 font-semibold hover:text-acct-300 hover:decoration-acct-300/75 hover:underline supported"}
-                                              ${Array.isArray(version.combines) ? isEvenRow ? "not-hover:bg-base-500" : "not-hover:bg-base-475" : ""}
-                                              `}>
+                                              ${combined ? isEvenRow ? "not-hover:bg-base-500" : "not-hover:bg-base-475" : ""}
+                                              `}
+                                            >
                                               <a
-                                                id={mod.id + "_" + (version.api ?? "unknown") + "_version_number"}
+                                                id={`${mod.id}_${versionId}_version_number`}
                                                 href={modVersionSearchLink}
                                                 title={mod.name + " " + versionName + versionSuffix + (version.unsupported ? " (inactive)" : "")}
                                                 target="_blank"
-                                                class={
-                                                  "mod_version_number absolute transform" +
-                                                  (version.unsupported ? " unsupported" : " supported") +
-                                                  (version.span && version.span > 1
-                                                    ? " -left-[20%] " + (version.span === 2 ? "-translate-x-1/2" : "-translate-x-1/4")
-                                                    : " absolute ml-0 -translate-x-1/6")
-                                                }>
+                                                class={"mod_version_number absolute transform" + (version.unsupported ? " unsupported" : " supported") + " absolute ml-0 -translate-x-1/6"}
+                                              >
                                                 {version.api && version.api !== "0" ? "?.?.?" : ""}
                                               </a>
                                               <a
-                                                  id={mod.id + "_" + (version.api ?? "unknown") + "_game_version"}
-                                                  href={modVersionSearchLink}
-                                                  title={mod.name + " " + versionName + versionSuffix + (version.unsupported ? " (inactive)" : "")}
-                                                  target="_blank">
-                                                  {versionName}<span class="version_suffix">{versionSuffix}</span>
+                                                id={`${mod.id}_${versionId}_game_version`}
+                                                href={modVersionSearchLink}
+                                                title={mod.name + " " + versionName + versionSuffix + (version.unsupported ? " (inactive)" : "")}
+                                                target="_blank"
+                                              >
+                                                {versionName}<span class="version_suffix">{versionSuffix}</span>
                                               </a>
                                             </div>
-                                          )
+                                          );
                                         }}
                                       </For>
                                     </div>
                                   );
                                 }}
                               </For>
-                              <Show
-                                when={leftoverColumns() > 0}>
-                                <div
-                                  class={`version flex empty_cell ${isEvenRow ? "bg-base-500" : "bg-base-475"}
-                                        ${discontinued ? `discontinued${leftoverColumns() > 2 ? "-wide" : ""} justify-center pt-[38px] text-fore-100` : ""}`}
-                                  style={`grid-column: span ${leftoverColumns()};`}
-                                >{discontinuedElement}</div>
-                              </Show>
                             </div>
                           </div>
                         </>

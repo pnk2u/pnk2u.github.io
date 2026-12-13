@@ -9,26 +9,13 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Barrel-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku, authors.hunnycakehorse],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": true,
+			"26.4": true
+		}
 	},
 	{
 		id: "more-bed-variants",
@@ -36,36 +23,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Bed-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.10",
-				combines: ["top", "1.21.11"],
-				multiApi: true
-			},
-			{
-				api: "1.21.11",
-				combines: ["bottom", "1.21.10"]
-			},
-			{
-				api: "26.1",
-				combines: ["top", "26.2"]
-			},
-			{
-				api: "26.2",
-				combines: ["bottom", "26.1"]
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.10", multiApi: true }, { api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2", multiApi: true }, { api: "26.3"}] }
+		}
 	},
 	{
 		id: "more-beehive-variants",
@@ -73,26 +36,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Beehive-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": true
+		}
 	},
 	{
 		id: "more-bookshelf-variants-lieonlion",
@@ -101,18 +50,11 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/LieOnLion/More-Bookshelf-Variants/refs/heads/fabric+1.21/src/main/resources/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.lieonlion],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": { rangeMin: null },
+			"1.21.4": true
+		}
 	},
 	{
 		id: "more-cartography-tables",
@@ -120,23 +62,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Cartography-Tables/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-chiseled-bookshelf-variants",
@@ -144,26 +75,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Chiseled-Bookshelf-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku, authors.cynthia],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": true
+		}
 	},
 	{
 		id: "more-chest-variants-lieonlion",
@@ -173,31 +90,12 @@ const variants: Mod[] = [
 		requirements: [dependencies.quad],
 		recommended: [dependencies.yacl],
 		authors: [authors.lieonlion],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.8",
-				combines: ["top", "1.21.10"],
-				multiApi: true
-			},
-			{
-				api: "1.21.10",
-				rangeMin: "1.21.9",
-				rangeMax: "1.21.11",
-				combines: ["bottom", "1.21.8"]
-			},
-			{
-				rangeMin: "26.1",
-				rangeMax: "26.2",
-				api: "26.1"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.8", multiApi: true }, { api: "1.21.10", rangeMin: "1.21.9", rangeMax: "1.21.11" }] },
+			"26.1": { apis: [{ rangeMax: "26.2", api: "26.1" }] }
+		}
 	},
 
 	{
@@ -206,23 +104,13 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Composter-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": true,
+			"26.4": true
+		}
 	},
 	{
 		id: "more-crafter-variants",
@@ -230,21 +118,11 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Crafter-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				api: "1.21.11",
-				rangeMin: "1.21.4"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-crafting-tables-lieonlion",
@@ -253,19 +131,11 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/LieOnLion/More-Crafting-Tables/refs/heads/fabric+1.20.6/src/main/resources/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.lieonlion],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				api: "1.21.1"
-			},
-			{
-				api: "1.21.5",
-				rangeMin: "1.21.4",
-				rangeMax: "1.21.11"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { api: "1.21.5", rangeMax: "1.21.11" }
+		}
 	},
 	{
 		id: "more-fletching-tables",
@@ -273,26 +143,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Fletching-Tables/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": true
+		}
 	},
 	{
 		id: "more-furnace-variants-lieonlion",
@@ -301,14 +157,10 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/LieOnLion/More-Furnace-Variants/refs/heads/fabric+1.20.6/src/main/resources/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.lieonlion],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				api: "1.21.1"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true
+		}
 	},
 	{
 		id: "more-grindstone-variants",
@@ -316,23 +168,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Grindstone-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-jukebox-noteblock-variants",
@@ -340,28 +181,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Jukebox-Noteblock-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				api: "1.21.4",
-				combines: ["top", "1.21.11"]
-			},
-			{
-				rangeMin: "1.21.5",
-				api: "1.21.11",
-				combines: ["bottom", "1.21.4"]
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.4", rangeMin: null }, { rangeMin: "1.21.5", api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-lectern-variants",
@@ -369,31 +194,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Lectern-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku, authors.hunnycakehorse],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				api: "1.21.4",
-				combines: ["top", "1.21.11"]
-			},
-			{
-				rangeMin: "1.21.5",
-				api: "1.21.11",
-				combines: ["bottom", "1.21.4"]
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			},
-			{
-				api: "26.3"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.4", rangeMin: null }, { rangeMin: "1.21.5", api: "1.21.11" }] },
+			"26.1": true
+		}
 	},
 	{
 		id: "more-loom-variants",
@@ -401,23 +207,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Loom-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-shield-variants",
@@ -426,28 +221,12 @@ const variants: Mod[] = [
 		requirements: [dependencies.quad],
 		recommended: [dependencies.cloth_config, dependencies.modmenu],
 		authors: [authors.pnku, authors.hypothetikal],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				api: "1.21.4",
-				combines: ["top", "1.21.11"]
-			},
-			{
-				rangeMin: "1.21.5",
-				api: "1.21.11",
-				combines: ["bottom", "1.21.4"]
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": { apis: [{ api: "1.21.4", rangeMin: null }, { rangeMin: "1.21.5", api: "1.21.11" }] },
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-smithing-tables",
@@ -455,23 +234,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Smithing-Tables/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	},
 	{
 		id: "more-smoker-variants",
@@ -479,23 +247,12 @@ const variants: Mod[] = [
 		image: "https://raw.githubusercontent.com/pnk2u/resources/main/ModProjects/More-Smoker-Variants/pres/logo/logo.png",
 		requirements: [dependencies.quad],
 		authors: [authors.pnku],
-		versions: [
-			{
-				api: "1.20.1"
-			},
-			{
-				rangeMin: "1.21",
-				api: "1.21.1"
-			},
-			{
-				rangeMin: "1.21.4",
-				api: "1.21.11"
-			},
-			{
-				rangeMin: "26.1",
-				api: "26.2"
-			}
-		]
+		versions: {
+			"1.20.1": true,
+			"1.21.1": true,
+			"1.21.4": true,
+			"26.1": { apis: [{ api: "26.2"}] }
+		}
 	}
 ];
 

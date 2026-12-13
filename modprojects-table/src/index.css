@@ -309,6 +309,35 @@ body {
   width: anchor-size(width);
 }
 
+.version-discontinued {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.version-discontinued-slot.single_cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.version-discontinued span.discontinued-text {
+  margin: 0;
+  width: auto;
+  pointer-events: auto;
+  color: var(--color-fore-100);
+}
+
+.combined_cell .version-discontinued {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
 @media(max-width: 1335px) {
   .modprojects-table-1200 .discontinued span .discontinued-tooltip {
     left: unset !important;
