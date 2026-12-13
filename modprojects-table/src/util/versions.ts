@@ -7,7 +7,7 @@ const getVersionsToBeFetched = (): { mod_id: string; versions: string[] }[] => {
     const versionsToFetch = versionColumns.flatMap((column) =>
       (getModVersionColumn(mod, column) ?? [])
         .map((version) => version?.api)
-        .filter((api): api is string => Boolean(api) && api !== "0")
+        .filter((api): api is string => Boolean(api) && api !== null)
     );
     fetchData.push({ mod_id: mod.id, versions: [...new Set(versionsToFetch)] });
   }

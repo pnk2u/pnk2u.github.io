@@ -255,12 +255,11 @@ body {
   width: 100%;
 }
 
-.combined_top, .combined_bottom {
-  border-bottom: 1px solid var(--color-fore-300);
+.combined_top {
+  border-bottom: 2px solid var(--color-fore-300);
 }
 
 .combined_bottom.supported, .combined_top.supported {
-  border-top: 1px solid var(--color-fore-300);
   font-family: Rubik, Ubuntu, sans-serif;
   font-size: 16px;
   line-height: 20px;

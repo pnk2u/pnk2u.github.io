@@ -107,7 +107,7 @@ const Home: Component = () => {
           </a>
         </div>
       </div>
-      <NavBar /><div /* Hidden div to load tailwind classes*/ class="hidden grid-cols-5 w-[488px] max-w-[1170px] max-w-[1200px] grid-cols-6 w-[586px] max-w-[1280px] max-w-[1320px] grid-cols-7 w-[684px] max-w-[1390px] max-w-[1440px] grid-cols-8 w-[782px] max-w-[1500px] max-w-[1560px]"></div>
+      <NavBar /><div /* Hidden div to load tailwind classes*/ class="hidden grid-cols-5 w-[488px] max-w-[1170px] max-w-[1200px] grid-cols-6 w-[586px] max-w-[1280px] max-w-[1320px] grid-cols-7 w-[684px] max-w-[1390px] max-w-[1440px] grid-cols-8 w-[782px] max-w-[1500px] max-w-[1560px] shadow-[2px_0_var(--color-base-500)] shadow-[2px_0_var(--color-base-475)]"></div>
       <div class="w-full overflow-x-auto min-h-svh py-[48px]">
         <div class={`flex flex-col min-w-max max-w-[${tableMaxWidth}px] mx-auto modprojects-table-${tableMaxWidth}`}>
           <For each={categories}>
@@ -120,6 +120,14 @@ const Home: Component = () => {
                   <For each={category.mods}>
                     {(mod, index) => {
                       const isEvenRow = index() % 2 === 0;
+                      const rowBaseColor = isEvenRow ? "base-500" : "base-475";
+                      const rowHoverColor = isEvenRow ? "base-450" : "base-425";
+                      const rowUnsupportedHoverColor = isEvenRow ? "base-475" : "base-450";
+                      const rowBackground = "bg-" + rowBaseColor;
+                      const rowHoverBackground = "hover:bg-" + rowHoverColor;
+                      const rowUnsupportedHoverBackground = "hover:bg-" + rowUnsupportedHoverColor;
+                      const rowNonHoverBackground = "not-hover:" + rowBackground;
+                      const rowBoxShadow = "shadow-[2px_0_var(--color-" + rowBaseColor + ")]";
                       const modVersions = versionColumns.map((column) => getModVersionColumn(mod, column));
                       const lastSupportedColumn = modVersions.reduce(
                         (last, versions, columnIndex) => (versions ? columnIndex : last),
@@ -162,7 +170,7 @@ const Home: Component = () => {
                                 alt={mod.name + " Icon"}
                               />
                             </div>
-                            <div class={`flex max-w-[568px] w-[25vw] min-w-[458px] justify-center items-center font-semibold text-[20px] text-fore-200 relative ${isEvenRow ? "bg-base-500 hover:bg-base-450" : "bg-base-475 hover:bg-base-425"}`}>
+                            <div class={`flex max-w-[568px] w-[25vw] min-w-[458px] justify-center items-center font-semibold text-[20px] text-fore-200 relative ${rowBackground} ${rowHoverBackground}`}>
                               <Show when={mod.requirements}>
                                 <div class="grid grid-cols-3 grid-rows-3 grid-flow-col w-[96px] aspect-square absolute left-0 top-0">
                                   <For each={mod.requirements}>
@@ -205,7 +213,7 @@ const Home: Component = () => {
                                 {mod.name}
                               </a>
                             </div>
-                            <div class={`flex max-w-[192px] w-[10vw] min-w-[104px] justify-center items-center gap-[0.5vw] ${isEvenRow ? "bg-base-500 hover:bg-base-450" : "bg-base-475 hover:bg-base-425"}`}>
+                            <div class={`flex max-w-[192px] w-[10vw] min-w-[104px] justify-center items-center gap-[0.5vw] ${rowBackground} ${rowHoverBackground}`}>
                               <For each={mod.authors}>
                                 {(author) => {
                                   return (
@@ -229,7 +237,7 @@ const Home: Component = () => {
                                     if (columnIndex() <= lastSupportedColumn) {
                                       return (
                                         <div
-                                          class={`version empty_cell ${isEvenRow ? "bg-base-500" : "bg-base-475"}`}
+                                          class={`version empty_cell ${rowBackground}`}
                                           style={`grid-column: ${columnIndex() + 1} / span 1;`}
                                         />
                                       );
@@ -238,7 +246,7 @@ const Home: Component = () => {
                                     const trailingColumns = versionColumnCount - columnIndex();
                                     return (
                                       <div
-                                        class={`version flex empty_cell ${isEvenRow ? "bg-base-500" : "bg-base-475"}`}
+                                        class={`version flex empty_cell ${rowBackground}`}
                                         style={`grid-column: ${columnIndex() + 1} / span ${trailingColumns};`}
                                       />
                                     );
@@ -246,27 +254,28 @@ const Home: Component = () => {
 
                                   const combined = column.apis.length > 1 || versions.length > 1;
                                   const populatedVersions = versions.filter((version): version is Version => version !== undefined);
+                                  const hasUnsupportedVersion = populatedVersions.some((version) => version.unsupported);
                                   const empty = populatedVersions.every((version) => version.rangeMin == null && version.api == null);
+                                  const cellHoverBackground = combined ? "" : rowHoverBackground;
                                   return (
                                     <div
                                       class={`version ${combined ? "grid grid-rows-2 combined_cell" : "flex single_cell"}
-                                             justify-center items-center text-[20px] ${empty ? "empty_cell" : populatedVersions.some((version) => version.unsupported) ? "unsupported" : "supported"}
-                                             ${empty ? isEvenRow ? "bg-base-500" : "bg-base-475" :
-                                                        isEvenRow && !populatedVersions.some((version) => version.unsupported) ? "bg-base-500 hover:bg-base-450" :
-                                                        isEvenRow ? "bg-base-500 hover:bg-base-475" :
-                                                        !populatedVersions.some((version) => version.unsupported) ? "bg-base-475 hover:bg-base-425" : "bg-base-475 hover:bg-base-450"}`}
+                                             justify-center items-center text-[20px] ${empty ? "empty_cell" : hasUnsupportedVersion ? "unsupported" : "supported"}
+                                             ${empty ? rowBackground : `${rowBackground} ${hasUnsupportedVersion ? rowUnsupportedHoverBackground : cellHoverBackground}`}`}
                                       style={`grid-column: ${columnIndex() + 1} / span 1;`}
                                     >
                                       <For each={versions}>
                                         {(version, apiIndex) => {
-                                          if (!version) {
+                                          const combinedPosition = `combined_${apiIndex() === 0 ? "top" : "bottom"}`;
+                                          const combinedEdgeShadow = apiIndex() === 0 ? "" : rowBoxShadow;
+                                          if (!version || !version.api) {
                                             return combined ? (
-                                              <div class={`combined_${apiIndex() === 0 ? "top" : "bottom"}`} aria-hidden="true" />
+                                              <div class={`${combinedPosition} ${combinedEdgeShadow}`} aria-hidden="true" />
                                             ) : null;
                                           }
                                           if (version.discontinued && !version.api) {
                                             return (
-                                              <div class={`group relative version-discontinued-slot ${combined ? `combined_${apiIndex() === 0 ? "top" : "bottom"}` : "single_cell"}`}>
+                                              <div class={`group relative version-discontinued-slot ${combined ? combinedPosition + " " + combinedEdgeShadow : "single_cell"}`}>
                                                 <div class="discontinued version-discontinued">
                                                   <span class="discontinued-text">
                                                     Discontinued
@@ -283,10 +292,10 @@ const Home: Component = () => {
                                           return (
                                             <div
                                               id={`${mod.id}_${versionId}`}
-                                              class={`group relative ${combined ? `combined_${apiIndex() === 0 ? "top" : "bottom"}` : ""} ${version.multiApi ? "multi-api" : ""}
+                                              class={`group relative ${combined ? combinedPosition : ""} ${version.multiApi ? "multi-api" : ""} ${rowHoverBackground}
                                               ${version.unsupported ? "text-fore-200/50 line-through decoration-fore-200/10 decoration-2 hover:text-acct-300/50 hover:decoration-acct-500/5 unsupported" :
                                                                       "text-fore-200 font-semibold hover:text-acct-300 hover:decoration-acct-300/75 hover:underline supported"}
-                                              ${combined ? isEvenRow ? "not-hover:bg-base-500" : "not-hover:bg-base-475" : ""}
+                                              ${combined ? rowNonHoverBackground : ""}
                                               `}
                                             >
                                               <a
